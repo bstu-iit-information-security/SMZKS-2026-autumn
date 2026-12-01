@@ -1,0 +1,7 @@
+qiskit==2.6.2
+qiskit-aer==0.18.4
+numpy==2.5.5
+matplotlib==3.11.2
+pylatexenc==2.11
+ipykernel==7.4.0
+matplotlib-inline==0.2.2
