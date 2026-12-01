@@ -1,0 +1,25 @@
+services:
+  wazuh.indexer:
+    ports: !override
+      - "127.0.0.1:9200:9200"
+  wazuh.manager:
+    ports: !reset []
+    volumes:
+      - ./local_rules.xml:/wazuh-config-mount/etc/rules/local_rules.xml:ro
+  wazuh.dashboard:
+    ports: !override
+      - "127.0.0.1:443:5601"
+  target-agent:
+    build: ./agent
+    platform: linux/amd64
+    hostname: ubuntu-target
+    restart: unless-stopped
+    volumes:
+      - agent-etc:/var/ossec/etc
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - wazuh.manager
+
+volumes:
+  agent-etc:
