@@ -1,0 +1,7 @@
+qiskit==2.6.3
+qiskit-aer==0.18.4
+numpy==2.5.5
+scipy==1.18.1
+sympy==1.14.0
+matplotlib==3.11.2
+pylatexenc==2.11
