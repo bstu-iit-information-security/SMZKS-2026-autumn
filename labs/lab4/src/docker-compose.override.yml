@@ -1,0 +1,11 @@
+# Based on the instructor's template. Host port restricted to loopback.
+services:
+  target-agent:
+    build: ./agent
+    platform: linux/amd64
+    hostname: ubuntu-target
+    restart: always
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - wazuh.manager
